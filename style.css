@@ -1,0 +1,77 @@
+body { font-family: 'Arial', sans-serif; margin: 0; background-color: #f4f4f9; color: #333; }
+#game-container { max-width: 800px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+h1, h2 { color: #e67e22; }
+#status { border: 1px solid #ccc; padding: 10px; margin-bottom: 20px; background-color: #ecf0f1; border-radius: 5px; }
+
+/* --- FISHING SCENE & ANIMATION --- */
+
+#fishing-scene {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #333;
+    margin-bottom: 15px;
+    position: relative;
+    overflow: hidden; 
+    transition: background-image 1s ease-in-out; 
+}
+
+/* ฉากหลังตามระดับเรือ (Location Backgrounds) - สามารถเปลี่ยน URL เป็นรูปภาพจริงได้ */
+.location-0 { background-image: url('https://placehold.co/800x200/58d68d/white?text=Pond+Scene'); } 
+.location-1 { background-image: url('https://placehold.co/800x200/4d96f7/white?text=River+Scene'); } 
+.location-2 { background-image: url('https://placehold.co/800x200/3498db/white?text=Lake+Scene'); } 
+.location-3 { background-image: url('https://placehold.co/800x200/1abc9c/white?text=Ocean+Scene'); } 
+
+/* น้องหมาโกลเด้น (จำลองด้วยกล่องสี) */
+#golden-retriever {
+    width: 60px;
+    height: 60px;
+    background-color: gold; 
+    border: 2px solid #a0522d; 
+    border-radius: 50%;
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    transition: transform 0.5s ease;
+}
+
+/* Keyframe สำหรับภาพเคลื่อนไหวตกปลา */
+@keyframes cast-animation {
+    0% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-20px) rotate(-10deg); } 
+    50% { transform: translateY(0) rotate(0deg); } 
+    75% { transform: translateY(-10px) rotate(5deg); } 
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+.is-casting {
+    animation: cast-animation 1.5s ease-in-out 1; 
+}
+
+
+/* --- MINI-GAME STYLES --- */
+#progress-bar-container {
+    width: 80%;
+    height: 30px;
+    background-color: #ecf0f1;
+    border: 1px solid #bdc3c7;
+    margin: 10px auto;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #2ecc71;
+    transition: width 0.1s linear;
+}
+
+/* --- BUTTONS & GENERAL STYLES --- */
+#cast-button, #sell-all-button, #rod-shop button, #boat-shop button {
+    background-color: #3498db; color: white; border: none; padding: 10px 15px; margin: 5px;
+    cursor: pointer; border-radius: 4px; transition: background-color 0.3s;
+}
+#cast-button:disabled { background-color: #95a5a6; cursor: not-allowed; }
+#inventory { list-style-type: none; padding: 0; }
+#inventory li { background: #eee; margin: 3px 0; padding: 5px; border-radius: 3px; }

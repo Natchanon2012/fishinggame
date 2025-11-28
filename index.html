@@ -1,9 +1,58 @@
-<html>
-      <head>
-    <title>
-</title>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Golden Angler - น้องหมาตกปลา</title>
+    <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
-Hellow World!
+
+    <div id="game-container">
+        <h1>🐶 The Golden Angler 🎣</h1>
+
+        <div id="status">
+            💰 **เงิน**: <span id="money">0</span> G | 🎣 **เบ็ด**: <span id="rod-name">เบ็ดไม้</span> | ⛵ **เรือ**: <span id="boat-name">ไม่มี</span>
+            <p>📍 **สถานที่**: <span id="location-name">สระน้ำข้างบ้าน</span></p>
+            <p id="save-status" style="font-size: 0.8em; color: #7f8c8d;">สถานะ: โหลดเกมแล้ว (บันทึกอัตโนมัติ)</p>
+        </div>
+
+        <div id="fishing-area">
+            <h2>ลุย! ตกปลากันเถอะ</h2>
+            
+            <div id="fishing-scene" class="location-0">
+                <div id="golden-retriever"></div> 
+            </div>
+            
+            <button id="cast-button">เหวี่ยงเบ็ด!</button>
+            <p id="fishing-message" style="font-weight: bold;"></p>
+
+            <div id="minigame-area" style="display:none;">
+                <h3>ปลาติดเบ็ด! กด Spacebar รัวๆ!</h3>
+                <div id="progress-bar-container">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+
+            <h3>🧺 ในกระเป๋า</h3>
+            <ul id="inventory"></ul>
+        </div>
+        
+        <div id="shop">
+            <h2>ร้านค้า (Store)</h2>
+            
+            <h3>💵 ขายปลา</h3>
+            <button id="sell-all-button">ขายปลาทั้งหมด</button>
+            <p id="sell-message"></p>
+            
+            <h3>🛠️ อัพเกรดเบ็ด</h3>
+            <div id="rod-shop"></div>
+
+            <h3>⛵ ซื้อ/อัพเกรดเรือ</h3>
+            <div id="boat-shop"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
 </body>
 </html>
